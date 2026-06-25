@@ -1,0 +1,15 @@
+{
+  "name": "ai-form-filler",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Form Filler Chrome Extension",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "fast-check": "^4.1.1",
+    "happy-dom": "^20.10.6",
+    "jsdom": "^29.1.1",
+    "vitest": "^3.1.4"
+  }
+}

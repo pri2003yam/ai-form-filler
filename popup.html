@@ -1,0 +1,110 @@
+<!-- WARNING: Never commit your Gemini API key to version control. -->
+<!-- The API key is stored in chrome.storage.local and must remain private. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Form Filler</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- API Key Section -->
+  <section id="apiKeySection">
+    <h2>Gemini API Key</h2>
+    <button id="getApiKeyBtn" class="link-button">Get Gemini API Key</button>
+    <div>
+      <input type="password" id="apiKeyInput" maxlength="256" placeholder="Enter your Gemini API key">
+      <button id="saveApiKeyBtn">Save</button>
+    </div>
+    <p id="apiKeyValidation" class="validation-message" hidden></p>
+    <p id="apiKeyDisplay"></p>
+  </section>
+
+  <!-- Fill Trigger Section -->
+  <section id="fillSection">
+    <h2>Fill Form</h2>
+    <button id="fillBtn">Fill This Form</button>
+    <p id="fillStatus" class="status-message" hidden></p>
+  </section>
+
+  <!-- Profile Section -->
+  <section id="profileSection">
+    <h2>Profile</h2>
+    <div class="profile-fields">
+      <label for="profile-fullName">Full Name</label>
+      <input type="text" id="profile-fullName" placeholder="Full Name">
+
+      <label for="profile-firstName">First Name</label>
+      <input type="text" id="profile-firstName" placeholder="First Name">
+
+      <label for="profile-lastName">Last Name</label>
+      <input type="text" id="profile-lastName" placeholder="Last Name">
+
+      <label for="profile-email">Email</label>
+      <input type="email" id="profile-email" placeholder="Email">
+
+      <label for="profile-phone">Phone</label>
+      <input type="tel" id="profile-phone" placeholder="Phone">
+
+      <label for="profile-addressLine1">Address Line 1</label>
+      <input type="text" id="profile-addressLine1" placeholder="Address Line 1">
+
+      <label for="profile-addressLine2">Address Line 2</label>
+      <input type="text" id="profile-addressLine2" placeholder="Address Line 2">
+
+      <label for="profile-city">City</label>
+      <input type="text" id="profile-city" placeholder="City">
+
+      <label for="profile-state">State</label>
+      <input type="text" id="profile-state" placeholder="State">
+
+      <label for="profile-postalCode">Postal Code</label>
+      <input type="text" id="profile-postalCode" placeholder="Postal Code">
+
+      <label for="profile-country">Country</label>
+      <input type="text" id="profile-country" placeholder="Country">
+
+      <label for="profile-dateOfBirth">Date of Birth</label>
+      <input type="date" id="profile-dateOfBirth" placeholder="Date of Birth">
+
+      <label for="profile-gender">Gender</label>
+      <input type="text" id="profile-gender" placeholder="Gender">
+
+      <label for="profile-linkedinUrl">LinkedIn URL</label>
+      <input type="url" id="profile-linkedinUrl" placeholder="LinkedIn URL">
+
+      <label for="profile-githubUrl">GitHub URL</label>
+      <input type="url" id="profile-githubUrl" placeholder="GitHub URL">
+
+      <label for="profile-website">Website</label>
+      <input type="url" id="profile-website" placeholder="Website">
+
+      <label for="profile-company">Company</label>
+      <input type="text" id="profile-company" placeholder="Company">
+
+      <label for="profile-jobTitle">Job Title</label>
+      <input type="text" id="profile-jobTitle" placeholder="Job Title">
+    </div>
+
+    <h3>Custom Fields</h3>
+    <div id="customFieldsContainer"></div>
+    <button id="addCustomFieldBtn">+ Add Custom Field</button>
+
+    <div class="profile-actions">
+      <button id="saveProfileBtn">Save Profile</button>
+    </div>
+    <p id="profileStatus" class="status-message" hidden></p>
+  </section>
+
+  <!-- Site Memory Section -->
+  <section id="siteMemorySection">
+    <h2>Site Memory</h2>
+    <div id="siteMemoryList">
+      <p class="empty-state">No saved site memory</p>
+    </div>
+    <button id="clearAllSiteMemoryBtn">Clear All</button>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

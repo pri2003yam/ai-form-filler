@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "AI Form Filler",
+  "version": "1.0.0",
+  "description": "Automatically fills web forms using AI-powered field matching with your locally stored profile data.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ]
+}

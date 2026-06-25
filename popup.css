@@ -1,0 +1,452 @@
+/* WARNING: Never commit your Gemini API key to version control. */
+/* The API key is stored in chrome.storage.local and must remain private. */
+
+/* === Base / Reset === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 380px;
+  min-height: 200px;
+  padding: 16px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background: #ffffff;
+}
+
+/* === Sections === */
+section {
+  padding: 12px 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+section:last-of-type {
+  border-bottom: none;
+}
+
+/* === Headings === */
+h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #111;
+}
+
+h3 {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 12px;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+/* === Labels === */
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 3px;
+  margin-top: 8px;
+}
+
+/* === Inputs === */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="url"],
+input[type="date"],
+input[type="number"],
+input[type="password"] {
+  width: 100%;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  border: 1px solid #d0d0d0;
+  border-radius: 4px;
+  background: #fafafa;
+  color: #1a1a1a;
+  transition: border-color 0.15s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: #4a90d9;
+  background: #fff;
+}
+
+input::placeholder {
+  color: #999;
+}
+
+/* === Buttons === */
+button {
+  padding: 7px 14px;
+  font-size: 13px;
+  font-family: inherit;
+  font-weight: 500;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Primary buttons (confirm/save actions) */
+#saveApiKeyBtn,
+#saveProfileBtn,
+#fillBtn {
+  background: #2e8b57;
+  color: #fff;
+}
+
+#saveApiKeyBtn:hover:not(:disabled),
+#saveProfileBtn:hover:not(:disabled),
+#fillBtn:hover:not(:disabled) {
+  background: #256e46;
+}
+
+/* Secondary buttons (add, neutral actions) */
+#addCustomFieldBtn,
+#getApiKeyBtn {
+  background: #e8e8e8;
+  color: #333;
+}
+
+#addCustomFieldBtn:hover:not(:disabled),
+#getApiKeyBtn:hover:not(:disabled) {
+  background: #d8d8d8;
+}
+
+/* Danger buttons (clear/delete) */
+.btn-danger,
+#clearAllMemoryBtn {
+  background: #d94444;
+  color: #fff;
+}
+
+.btn-danger:hover:not(:disabled),
+#clearAllMemoryBtn:hover:not(:disabled) {
+  background: #b83333;
+}
+
+/* Small inline buttons */
+.btn-small {
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+/* === API Key Section === */
+#apiKeySection > div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+#apiKeySection input[type="password"] {
+  flex: 1;
+}
+
+#apiKeyDisplay {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #666;
+  font-family: monospace;
+  word-break: break-all;
+}
+
+/* === Profile Section === */
+.profile-fields {
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.profile-actions {
+  margin-top: 12px;
+}
+
+/* === Custom Fields === */
+.custom-field-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.custom-field-row input {
+  flex: 1;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+
+.custom-field-row button {
+  padding: 4px 8px;
+  font-size: 11px;
+  background: #e74c3c;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.custom-field-row button:hover {
+  background: #c0392b;
+}
+
+/* === Fill Section === */
+#fillSection {
+  text-align: center;
+}
+
+#fillSection h2 {
+  text-align: left;
+}
+
+#fillBtn {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* === Site Memory Section === */
+.site-memory-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.site-memory-item:last-child {
+  border-bottom: none;
+}
+
+.site-memory-item span {
+  font-size: 12px;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 240px;
+}
+
+.site-memory-item button {
+  padding: 3px 8px;
+  font-size: 11px;
+  background: #e74c3c;
+  color: #fff;
+}
+
+.site-memory-item button:hover {
+  background: #c0392b;
+}
+
+/* === Status & Validation Messages === */
+.status-message {
+  margin-top: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 4px;
+  background: #f0f0f0;
+  color: #333;
+}
+
+.status-message.success {
+  background: #e6f9ee;
+  color: #1a7a3a;
+  border: 1px solid #b8e6c8;
+}
+
+.status-message.error {
+  background: #fce8e8;
+  color: #a33;
+  border: 1px solid #f0c0c0;
+}
+
+.validation-message {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #c0392b;
+}
+
+/* === Empty State === */
+.empty-state {
+  padding: 12px;
+  text-align: center;
+  font-size: 12px;
+  color: #888;
+  font-style: italic;
+}
+
+/* === Scrollbar Styling === */
+.profile-fields::-webkit-scrollbar {
+  width: 5px;
+}
+
+.profile-fields::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.profile-fields::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+/* ==========================================================
+   Dark Theme — prefers-color-scheme: dark
+   ========================================================== */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #1e1e1e;
+    color: #e0e0e0;
+  }
+
+  h2 {
+    color: #f0f0f0;
+  }
+
+  h3 {
+    color: #ccc;
+  }
+
+  label {
+    color: #aaa;
+  }
+
+  section {
+    border-bottom-color: #333;
+  }
+
+  /* Inputs */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="date"],
+  input[type="number"],
+  input[type="password"] {
+    background: #2a2a2a;
+    border-color: #444;
+    color: #e0e0e0;
+  }
+
+  input:focus {
+    border-color: #5ba3e6;
+    background: #2e2e2e;
+  }
+
+  input::placeholder {
+    color: #666;
+  }
+
+  /* Primary buttons */
+  #saveApiKeyBtn,
+  #saveProfileBtn,
+  #fillBtn {
+    background: #2e8b57;
+    color: #fff;
+  }
+
+  #saveApiKeyBtn:hover:not(:disabled),
+  #saveProfileBtn:hover:not(:disabled),
+  #fillBtn:hover:not(:disabled) {
+    background: #3aa868;
+  }
+
+  /* Secondary buttons */
+  #addCustomFieldBtn,
+  #getApiKeyBtn {
+    background: #3a3a3a;
+    color: #ddd;
+  }
+
+  #addCustomFieldBtn:hover:not(:disabled),
+  #getApiKeyBtn:hover:not(:disabled) {
+    background: #4a4a4a;
+  }
+
+  /* Danger buttons */
+  .btn-danger,
+  #clearAllMemoryBtn {
+    background: #c0392b;
+    color: #fff;
+  }
+
+  .btn-danger:hover:not(:disabled),
+  #clearAllMemoryBtn:hover:not(:disabled) {
+    background: #e04a3a;
+  }
+
+  /* Custom field rows */
+  .custom-field-row button {
+    background: #c0392b;
+  }
+
+  .custom-field-row button:hover {
+    background: #e04a3a;
+  }
+
+  /* Site memory */
+  .site-memory-item {
+    border-bottom-color: #333;
+  }
+
+  .site-memory-item span {
+    color: #ccc;
+  }
+
+  .site-memory-item button {
+    background: #c0392b;
+  }
+
+  .site-memory-item button:hover {
+    background: #e04a3a;
+  }
+
+  /* API key display */
+  #apiKeyDisplay {
+    color: #999;
+  }
+
+  /* Status messages */
+  .status-message {
+    background: #2a2a2a;
+    color: #ccc;
+  }
+
+  .status-message.success {
+    background: #1a3a28;
+    color: #6fcf8a;
+    border-color: #2e6b44;
+  }
+
+  .status-message.error {
+    background: #3a1a1a;
+    color: #f08080;
+    border-color: #6b2e2e;
+  }
+
+  /* Validation */
+  .validation-message {
+    color: #f08080;
+  }
+
+  /* Empty state */
+  .empty-state {
+    color: #666;
+  }
+
+  /* Scrollbar */
+  .profile-fields::-webkit-scrollbar-thumb {
+    background: #555;
+  }
+}
